@@ -1,0 +1,61 @@
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <app-logo tone="light" [width]="124" />
+
+      <p class="footer__about">
+        Produtos práticos para o dia a dia, com pagamento só na entrega e entrega grátis em Luanda.
+      </p>
+
+      <ul class="footer__socials">
+        @for (social of site.socials; track social.label) {
+          <li>
+            <a
+              class="footer__social"
+              [href]="social.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="social.label"
+            >
+              <app-icon [name]="social.icon" [size]="18" />
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__title">Contactos</h2>
+      <ul class="footer__list">
+        <li>
+          <a class="footer__link" [href]="site.phoneHref">
+            <app-icon name="phone" [size]="16" />
+            {{ site.phone }}
+          </a>
+        </li>
+        <li>
+          <a class="footer__link" [href]="'mailto:' + site.email">
+            <app-icon name="mail" [size]="16" />
+            {{ site.email }}
+          </a>
+        </li>
+        <li>
+          <a
+            class="footer__link"
+            [href]="site.locationHref"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <app-icon name="pin" [size]="16" />
+            {{ site.location }}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p class="footer__copy">© {{ year }} {{ site.name }}. Todos os direitos reservados.</p>
+    <p class="footer__note">Pagamento na entrega · Entrega grátis em Luanda · Suporte 24/7</p>
+  </div>
+</footer>
