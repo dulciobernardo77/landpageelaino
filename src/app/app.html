@@ -1,0 +1,13 @@
+<a class="skip-link" href="#inicio">Saltar para o conteúdo</a>
+
+@if (festive.isFestive) {
+  <app-festive-sparkles />
+}
+
+<app-announcement-bar />
+
+<main>
+  <router-outlet />
+</main>
+
+<app-footer />
