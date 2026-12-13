@@ -1,0 +1,49 @@
+<section class="section testimonials" id="depoimentos">
+  <div class="container">
+    <div class="section-head section-head--center" appReveal>
+      <span class="eyebrow">Quem já comprou</span>
+      <h2 class="section-title">O que dizem <span class="text-green">os nossos clientes</span></h2>
+      <p class="section-lead">
+        Atendimento próximo do primeiro contacto à entrega em casa — conversa a conversa, tudo pelo
+        WhatsApp.
+      </p>
+    </div>
+
+    <ul class="testimonials__grid">
+      @for (item of testimonials; track $index; let index = $index) {
+        <li class="chat" [appReveal]="index * 90">
+          <div class="chat__bar">
+            <app-icon class="chat__back" name="arrow-left" [size]="16" [strokeWidth]="2" />
+
+            <span class="chat__avatar" aria-hidden="true">{{ initials(item.name) }}</span>
+
+            <span class="chat__who">
+              <strong>{{ item.name }}</strong>
+              <small>{{ item.place }}</small>
+            </span>
+          </div>
+
+          <div
+            class="chat__body"
+            [attr.aria-label]="'Depoimento de ' + item.name + ' com ' + item.rating + ' de 5 estrelas'"
+          >
+            <span class="chat__day">Hoje</span>
+
+            <div class="chat__msg chat__msg--in">
+              <p>{{ item.quote }}</p>
+              <span class="chat__meta">{{ item.time }}</span>
+            </div>
+
+            <div class="chat__msg chat__msg--out">
+              <p>{{ item.reply }}</p>
+              <span class="chat__meta">
+                {{ item.time }}
+                <span class="chat__ticks" aria-hidden="true">✓✓</span>
+              </span>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
