@@ -1,0 +1,173 @@
+<section class="details">
+  <div class="container">
+    <a class="details__back" routerLink="/" fragment="produtos">
+      <app-icon name="arrow-left" [size]="16" [strokeWidth]="2" />
+      Voltar aos produtos
+    </a>
+
+    @if (product(); as item) {
+      <div class="details__grid">
+        <div class="details__media" appReveal>
+          <div class="details__frame">
+            @if (mainImage(); as image) {
+              <img
+                class="details__image"
+                [src]="image.src"
+                [alt]="image.alt"
+                width="1000"
+                height="1000"
+                fetchpriority="high"
+                decoding="async"
+              />
+            }
+
+            <span class="details__badge">{{ item.category }}</span>
+          </div>
+
+          @if (images().length > 1) {
+            <ul class="details__thumbs" aria-label="Fotografias do produto">
+              @for (image of images(); track image.src; let index = $index) {
+                <li>
+                  <button
+                    type="button"
+                    class="details__thumb"
+                    [class.is-active]="activeImage() === index"
+                    [attr.aria-label]="'Ver fotografia ' + (index + 1)"
+                    [attr.aria-pressed]="activeImage() === index"
+                    (click)="selectImage(index)"
+                  >
+                    <img [src]="image.src" [alt]="image.alt" width="120" height="120" loading="lazy" />
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+
+        <div class="details__info" appReveal="90">
+          <h1 class="details__title">{{ item.name }}</h1>
+          <p class="details__tagline">{{ item.tagline }}</p>
+          <p class="details__text">{{ item.description }}</p>
+
+          <section class="details__block" aria-labelledby="caracteristicas">
+            <h2 class="details__subtitle" id="caracteristicas">Características</h2>
+            <ul class="details__features">
+              @for (feature of item.features; track feature) {
+                <li class="details__feature">
+                  <span class="details__check">
+                    <app-icon name="check" [size]="12" [strokeWidth]="2.8" />
+                  </span>
+                  {{ feature }}
+                </li>
+              }
+            </ul>
+          </section>
+
+          <section class="details__block" aria-labelledby="beneficios">
+            <h2 class="details__subtitle" id="beneficios">Principais benefícios</h2>
+            <ul class="details__chips">
+              @for (benefit of item.benefits; track benefit) {
+                <li class="details__chip">{{ benefit }}</li>
+              }
+            </ul>
+          </section>
+
+          <div class="details__purchase">
+            <div class="details__row">
+              <span class="details__label">Preço unitário</span>
+              <span class="details__price">{{ item.price ?? 'Sob consulta' }}</span>
+            </div>
+            <p class="details__note">{{ item.priceNote }}</p>
+
+            <div class="details__row details__row--quantity">
+              <span class="details__label" id="quantidade">Quantidade</span>
+              <div class="stepper" role="group" aria-labelledby="quantidade">
+                <button
+                  type="button"
+                  class="stepper__btn"
+                  (click)="decrease()"
+                  [disabled]="quantity() <= 1"
+                  aria-label="Diminuir quantidade"
+                >
+                  −
+                </button>
+                <output class="stepper__value" aria-live="polite">{{ quantity() }}</output>
+                <button
+                  type="button"
+                  class="stepper__btn"
+                  (click)="increase()"
+                  [disabled]="quantity() >= maxQuantity"
+                  aria-label="Aumentar quantidade"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            @if (item.price) {
+              <ul class="details__tiers" aria-label="Desconto por quantidade">
+                @for (tier of tiers; track tier.minQuantity) {
+                  <li class="details__tier" [class.is-reached]="quantity() >= tier.minQuantity">
+                    <strong>{{ tier.percent }}%</strong> a partir de {{ tier.minQuantity }} un.
+                  </li>
+                }
+              </ul>
+            }
+
+            @if (discountLabel(); as discount) {
+              <div class="details__summary">
+                <div class="details__row">
+                  <span class="details__label">Subtotal</span>
+                  <span class="details__value">{{ subtotalLabel() }}</span>
+                </div>
+
+                <div class="details__row">
+                  <span class="details__label">Desconto ({{ discountPercent() }}%)</span>
+                  <span class="details__discount">−{{ discount }}</span>
+                </div>
+
+                <div class="details__total">
+                  <span class="details__label">Total</span>
+                  <strong class="details__total-value">{{ totalLabel() }}</strong>
+                </div>
+              </div>
+            } @else if (totalLabel(); as total) {
+              <div class="details__total">
+                <span class="details__label">Total</span>
+                <strong class="details__total-value">{{ total }}</strong>
+              </div>
+            }
+
+            <a
+              class="btn btn--primary btn--block details__cta"
+              [href]="orderLink()"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <app-icon name="whatsapp" [size]="19" />
+              Confirmar encomenda pelo WhatsApp
+            </a>
+
+            <ul class="details__trust">
+              <li><app-icon name="shield" [size]="16" /> Pagamento na entrega</li>
+              <li><app-icon name="truck" [size]="16" /> Entrega grátis em Luanda</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="details__empty" appReveal>
+        <span class="eyebrow">Produto</span>
+        <h1 class="details__title">Produto não encontrado</h1>
+        <p class="details__text">
+          O produto que procura não está disponível. Volte à página inicial para ver os produtos
+          ELAINO.
+        </p>
+        <a class="btn btn--primary" routerLink="/" fragment="produtos">
+          Voltar aos produtos
+          <app-icon name="arrow-right" [size]="17" />
+        </a>
+      </div>
+    }
+  </div>
+</section>
