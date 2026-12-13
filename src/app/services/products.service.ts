@@ -15,10 +15,11 @@ const PRODUCTS: readonly Product[] = [
     description:
       'Conjunto de balde com sistema de rotação e esfregona de cabeça giratória. O cesto do balde torce a esfregona por rotação, sem necessidade de a apertar com as mãos, o que torna a limpeza mais rápida e higiénica.',
     image: 'images/fregona-giratoria.webp',
-    imageAlt: 'Fregona giratória com balde verde e branco e esfregona de fibra branca',
+    imageAlt: 'Fregona giratória com balde de rotação nas cores verde, azul e vermelho',
     features: [
       'Balde com cesto de rotação para torcer a esfregona',
       'Cabeça giratória que alcança cantos e debaixo dos móveis',
+      'Três cores à escolha: verde, azul e vermelho',
       'Cabo resistente com pega confortável',
       'Fibra absorvente, fácil de lavar e reutilizável',
     ],
@@ -35,9 +36,12 @@ const PRODUCTS: readonly Product[] = [
     description:
       'Máquina simples de algodão doce, prática de montar e de usar. Ligue, adiciona o açúcar e começa a servir — ideal para festas, aniversários, eventos e para momentos em família.',
     image: 'images/maquina-algodao-doce.webp',
-    imageAlt: 'Máquina de algodão doce compacta com algodão doce cor-de-rosa num pau',
+    imageAlt:
+      'Máquina de algodão doce rosa com tampa transparente, colher medidora e paus de madeira',
     features: [
       'Prepara algodão doce em poucos minutos',
+      'Tampa transparente de proteção',
+      'Inclui colher medidora e paus de madeira',
       'Formato compacto e fácil de transportar',
       'Ideal para festas, aniversários e eventos',
       'Simples de usar e de limpar',
