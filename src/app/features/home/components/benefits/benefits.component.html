@@ -1,0 +1,23 @@
+<section class="section section--ink benefits" id="vantagens">
+  <div class="container">
+    <div class="section-head section-head--center" appReveal>
+      <span class="eyebrow">Porquê a ELAINO</span>
+      <h2 class="section-title">Comprar é simples, do início ao fim.</h2>
+      <p class="section-lead">
+        Sem complicações e sem burocracia: escolhe o produto, fala connosco e recebe em casa.
+      </p>
+    </div>
+
+    <ul class="benefits__grid">
+      @for (item of items; track item.title; let index = $index) {
+        <li class="benefits__item" [appReveal]="index * 90">
+          <span class="benefits__icon">
+            <app-icon [name]="item.icon" [size]="23" [strokeWidth]="1.7" />
+          </span>
+          <h3 class="benefits__title">{{ item.title }}</h3>
+          <p class="benefits__text">{{ item.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
