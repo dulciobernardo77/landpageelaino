@@ -1,0 +1,21 @@
+<div
+  class="announcement"
+  [class.announcement--festive]="festive.isFestive"
+  role="region"
+  aria-label="Informações da ELAINO"
+>
+  <div class="announcement__viewport">
+    <div class="announcement__track">
+      @for (group of groups; track group) {
+        <div class="announcement__group" [attr.aria-hidden]="group === 1 ? 'true' : null">
+          @for (message of messages; track message.label) {
+            <span class="announcement__item">
+              {{ message.label }}
+              <span class="announcement__separator" aria-hidden="true">{{ message.separator }}</span>
+            </span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
