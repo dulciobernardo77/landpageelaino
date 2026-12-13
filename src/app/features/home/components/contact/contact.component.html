@@ -1,0 +1,74 @@
+<section class="section contact" id="contactos">
+  <div class="container">
+    <div class="section-head section-head--center" appReveal>
+      <span class="eyebrow">Contactos</span>
+      <h2 class="section-title">Fale connosco</h2>
+      <p class="section-lead">
+        Tire dúvidas, confirme a disponibilidade ou solicite o seu produto. Respondemos com
+        brevidade, por telefone, email ou WhatsApp.
+      </p>
+    </div>
+
+    <div class="contact__grid">
+      @for (channel of site.contactChannels; track channel.label; let index = $index) {
+        <a
+          class="contact__card"
+          [href]="channel.href"
+          [attr.target]="channel.icon === 'pin' ? '_blank' : null"
+          [attr.rel]="channel.icon === 'pin' ? 'noopener noreferrer' : null"
+          [appReveal]="index * 90"
+        >
+          <span class="contact__icon">
+            <app-icon [name]="channel.icon" [size]="21" />
+          </span>
+          <span class="contact__label">{{ channel.label }}</span>
+          <span class="contact__value">{{ channel.value }}</span>
+          <span class="contact__note">{{ channel.note }}</span>
+        </a>
+      }
+    </div>
+
+    <div class="contact__cta" appReveal>
+      <div class="contact__cta-copy">
+        <h3 class="contact__cta-title">Pronto para encomendar?</h3>
+        <p class="contact__cta-text">
+          Envie-nos uma mensagem com o produto que procura. Confirmamos disponibilidade, preço e
+          entrega grátis em toda Luanda — sem adiantamentos.
+        </p>
+      </div>
+
+      <div class="contact__cta-actions">
+        <a
+          class="btn btn--primary"
+          [href]="site.whatsappLink()"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-icon name="whatsapp" [size]="18" />
+          Falar no WhatsApp
+        </a>
+
+        <a class="btn btn--ghost" [href]="site.phoneHref">
+          <app-icon name="phone" [size]="17" />
+          {{ site.phone }}
+        </a>
+      </div>
+    </div>
+
+    <div class="contact__socials" appReveal>
+      <span class="contact__socials-label">Siga-nos</span>
+
+      @for (social of site.socials; track social.label) {
+        <a
+          class="contact__social"
+          [href]="social.href"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-icon [name]="social.icon" [size]="17" />
+          {{ social.label }}
+        </a>
+      }
+    </div>
+  </div>
+</section>
