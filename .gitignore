@@ -38,6 +38,9 @@ testem.log
 /typings
 __screenshots__/
 
+# Vercel CLI temporary files
+/.vercel-tmp
+
 # System files
 .DS_Store
 Thumbs.db
