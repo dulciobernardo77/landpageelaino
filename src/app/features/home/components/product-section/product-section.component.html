@@ -1,0 +1,160 @@
+<section class="section products" id="produtos">
+  <div class="container">
+    <div class="section-head section-head--center" appReveal>
+      <span class="eyebrow">Os nossos produtos</span>
+      <h2 class="section-title">Dois produtos, <span class="text-green">muitas soluções</span></h2>
+      <p class="section-lead">
+        Escolha o produto e leve 2 unidades com desconto. Encomenda confirmada pelo WhatsApp,
+        pagamento só na entrega e entrega grátis em Luanda.
+      </p>
+    </div>
+
+    <div class="products__tabs" role="tablist" aria-label="Escolher produto">
+      @for (product of products; track product.slug) {
+        <button
+          type="button"
+          class="products__tab"
+          role="tab"
+          [class.is-active]="product.slug === activeProduct()?.slug"
+          [attr.aria-selected]="product.slug === activeProduct()?.slug"
+          (click)="select(product.slug)"
+        >
+          {{ product.name }}
+        </button>
+      }
+    </div>
+
+    @if (activeProduct(); as product) {
+      <p class="products__tagline" appReveal>{{ product.tagline }}</p>
+
+      <div class="products__grid" role="tabpanel" [attr.aria-label]="product.name">
+        @if (pairBundle(); as pair) {
+          <article class="products__card products__card--best" appReveal>
+            <div class="products__media">
+              <span class="products__ribbon">Leve 2 unidades</span>
+              <img
+                class="products__image"
+                [src]="product.image"
+                [alt]="product.imageAlt"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="products__body">
+              <p class="products__badge">
+                <app-icon class="products__badge-icon" name="sparkle" [size]="14" [strokeWidth]="2" />
+                <strong>Mais vendido</strong>
+                <span aria-hidden="true">·</span>
+                Melhor oferta
+              </p>
+
+              <p class="products__compare">
+                2 unidades de <s>{{ price(pair.subtotal) }}</s> por
+                <strong>{{ price(pair.total) }}</strong>
+              </p>
+
+              <span class="products__save">Economia de {{ pair.discountPercent }}%</span>
+
+              <p class="products__price">{{ price(pair.total) }}</p>
+              <p class="products__unit">{{ price(pair.unitPrice) }} <span>por unidade</span></p>
+
+              <ul class="products__list">
+                <li>
+                  <app-icon name="truck" [size]="15" [strokeWidth]="2" />
+                  Entrega grátis em Luanda
+                </li>
+                <li>
+                  <app-icon name="shield" [size]="15" [strokeWidth]="2" />
+                  Pagamento só na entrega
+                </li>
+                <li>
+                  <app-icon name="whatsapp" [size]="15" [strokeWidth]="2" />
+                  Confirmação pelo WhatsApp
+                </li>
+              </ul>
+
+              <a
+                class="btn btn--primary btn--block products__cta"
+                [href]="orderLink(product, pair.quantity)"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <app-icon name="whatsapp" [size]="18" />
+                Encomendar 2 unidades
+              </a>
+            </div>
+          </article>
+        }
+
+        @if (singleBundle(); as single) {
+          <article class="products__card" appReveal="90">
+            <div class="products__media">
+              <span class="products__ribbon products__ribbon--soft">Leve 1 unidade</span>
+              <img
+                class="products__image"
+                [src]="product.image"
+                [alt]="product.imageAlt"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="products__body">
+              <p class="products__badge products__badge--muted">
+                <app-icon class="products__badge-icon" name="check" [size]="13" [strokeWidth]="2.4" />
+                Para experimentar
+              </p>
+
+              <p class="products__compare">
+                1 unidade por <strong>{{ price(single.total) }}</strong>
+              </p>
+
+              <span class="products__save products__save--plain">Preço normal</span>
+
+              <p class="products__price">{{ price(single.total) }}</p>
+              <p class="products__unit">{{ price(single.unitPrice) }} <span>por unidade</span></p>
+
+              <ul class="products__list">
+                <li>
+                  <app-icon name="truck" [size]="15" [strokeWidth]="2" />
+                  Entrega grátis em Luanda
+                </li>
+                <li>
+                  <app-icon name="shield" [size]="15" [strokeWidth]="2" />
+                  Pagamento só na entrega
+                </li>
+                <li>
+                  <app-icon name="whatsapp" [size]="15" [strokeWidth]="2" />
+                  Confirmação pelo WhatsApp
+                </li>
+              </ul>
+
+              <a
+                class="btn btn--ghost btn--block products__cta"
+                [href]="orderLink(product, single.quantity)"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <app-icon name="whatsapp" [size]="18" />
+                Encomendar 1 unidade
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+
+      <p class="products__note" appReveal>
+        Preços em kwanzas (Kz). Disponibilidade, preço e entrega confirmados no momento da
+        encomenda. Pagamento apenas na entrega.
+      </p>
+
+      <p class="products__details" appReveal>
+        <a [routerLink]="['/produto', product.slug]">
+          Ver todos os detalhes de {{ product.name }}
+          <app-icon name="arrow-right" [size]="15" />
+        </a>
+      </p>
+    }
+  </div>
+</section>
