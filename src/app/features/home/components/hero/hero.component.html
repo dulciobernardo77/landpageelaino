@@ -1,0 +1,94 @@
+<section class="hero" id="inicio" [class.hero--festive]="festive.isFestive">
+  <div class="hero__bg" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__content">
+      @if (festive.isFestive) {
+        <span class="hero__festive" appReveal>
+          <app-icon name="snowflake" [size]="14" [strokeWidth]="1.9" />
+          Oferta de Natal
+        </span>
+      }
+
+      <span class="eyebrow" appReveal>Utilidades para casa e festas</span>
+
+      <h1 class="hero__title" appReveal="60">
+        Produtos simples para uma <span class="hero__highlight">rotina mais leve</span>.
+      </h1>
+
+      <p class="hero__lead" appReveal="120">
+        Na ELAINO encontra utilidades escolhidas para facilitar o dia a dia: a Fregona Giratória
+        para a limpeza da casa e a Máquina de Algodão Doce para animar festas e eventos.
+      </p>
+
+      <ul class="hero__checks" appReveal="170">
+        @for (item of trust; track item.label) {
+          <li class="hero__check">
+            <span class="hero__check-icon">
+              <app-icon name="check" [size]="12" [strokeWidth]="3" />
+            </span>
+            {{ item.label }}
+          </li>
+        }
+      </ul>
+
+      <div class="hero__actions" appReveal="210">
+        <button class="btn btn--primary" type="button" (click)="goToProducts()">
+          Ver ofertas
+          <app-icon name="arrow-right" [size]="18" />
+        </button>
+
+        <a
+          class="btn btn--ghost"
+          [href]="site.whatsappLink()"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-icon name="whatsapp" [size]="18" />
+          Falar connosco
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__media" appReveal="160">
+      <div class="hero__frame">
+        <img
+          class="hero__image"
+          src="images/hero-elaino.webp"
+          width="1024"
+          height="1280"
+          alt="Fregona giratória com balde e máquina de algodão doce da ELAINO"
+          fetchpriority="high"
+          decoding="async"
+        />
+
+        @if (fromPrice) {
+          <div class="hero__price">
+            <small>A partir de</small>
+            <strong>{{ fromPrice }}</strong>
+          </div>
+        }
+      </div>
+
+      <div class="hero__float hero__float--delivery">
+        <span class="hero__float-icon">
+          <app-icon name="truck" [size]="18" />
+        </span>
+        <span class="hero__float-text">
+          <strong>Entrega grátis</strong>
+          <small>Em toda Luanda</small>
+        </span>
+      </div>
+
+      <div class="hero__float hero__float--payment">
+        <span class="hero__float-icon">
+          <app-icon name="shield" [size]="18" />
+        </span>
+        <span class="hero__float-text">
+          <strong>Pague na entrega</strong>
+          <small>Sem adiantamentos</small>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
