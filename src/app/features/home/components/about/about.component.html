@@ -1,0 +1,63 @@
+<section class="section section--mint about" id="sobre">
+  <div class="container about__inner">
+    <div class="about__panel" appReveal>
+      <div class="about__panel-body">
+        <app-logo tone="light" [width]="140" />
+        <p class="about__panel-tagline">{{ site.tagline }}</p>
+      </div>
+
+      <ul class="about__facts">
+        <li>
+          <app-icon name="pin" [size]="16" />
+          {{ site.location }}
+        </li>
+        <li>
+          <app-icon name="shield" [size]="16" />
+          Pagamento na entrega
+        </li>
+        <li>
+          <app-icon name="truck" [size]="16" />
+          Entrega grátis em Luanda
+        </li>
+        <li>
+          <app-icon name="headset" [size]="16" />
+          Suporte 24/7
+        </li>
+      </ul>
+    </div>
+
+    <div class="about__content" appReveal="100">
+      <span class="eyebrow">Sobre nós</span>
+      <h2 class="section-title">Uma empresa focada no essencial.</h2>
+      <p class="section-lead">
+        A ELAINO disponibiliza produtos práticos e de uso simples para o dia a dia em Luanda. O
+        nosso foco é o essencial: produtos úteis, atendimento próximo e uma compra sem complicações,
+        com pagamento só na entrega.
+      </p>
+
+      <ul class="about__pillars">
+        @for (pillar of pillars; track pillar.title) {
+          <li class="about__pillar">
+            <span class="about__pillar-icon">
+              <app-icon name="check" [size]="13" [strokeWidth]="2.8" />
+            </span>
+            <span>
+              <strong>{{ pillar.title }}</strong>
+              <small>{{ pillar.text }}</small>
+            </span>
+          </li>
+        }
+      </ul>
+
+      <a
+        class="btn btn--ghost about__cta"
+        [href]="site.whatsappLink()"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Falar com a ELAINO
+        <app-icon name="arrow-right" [size]="17" />
+      </a>
+    </div>
+  </div>
+</section>
