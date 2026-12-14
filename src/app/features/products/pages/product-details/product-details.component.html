@@ -79,6 +79,33 @@
             </div>
             <p class="details__note">{{ item.priceNote }}</p>
 
+            @if (item.colors?.length) {
+              <fieldset class="details__option">
+                <legend class="details__legend">{{ item.colorLabel ?? 'Cor' }}</legend>
+                <div class="details__choices">
+                  @for (option of item.colors; track option.id) {
+                    <input
+                      class="details__radio"
+                      type="radio"
+                      name="produto-cor"
+                      [id]="'cor-' + option.id"
+                      [value]="option.id"
+                      [checked]="color() === option.id"
+                      (change)="selectColor(option.id)"
+                    />
+                    <label class="details__choice" [for]="'cor-' + option.id">
+                      <span
+                        class="details__swatch"
+                        [style.background]="option.swatch"
+                        aria-hidden="true"
+                      ></span>
+                      {{ option.label }}
+                    </label>
+                  }
+                </div>
+              </fieldset>
+            }
+
             <div class="details__row details__row--quantity">
               <span class="details__label" id="quantidade">Quantidade</span>
               <div class="stepper" role="group" aria-labelledby="quantidade">
@@ -113,6 +140,52 @@
                 }
               </ul>
             }
+
+            <fieldset class="details__option">
+              <legend class="details__legend">
+                Agendar entrega <span class="details__optional">(opcional)</span>
+              </legend>
+              <div class="details__schedule">
+                <label class="details__field">
+                  <span class="details__field-label">Data</span>
+                  <input
+                    class="details__date"
+                    type="date"
+                    [min]="minDeliveryDate"
+                    [value]="deliveryDate()"
+                    (input)="onDeliveryDate($event)"
+                  />
+                </label>
+
+                <div class="details__field">
+                  <span class="details__field-label" id="periodo-entrega">Período</span>
+                  <div
+                    class="details__periods"
+                    role="radiogroup"
+                    aria-labelledby="periodo-entrega"
+                  >
+                    @for (period of deliveryPeriods; track period; let index = $index) {
+                      <input
+                        class="details__radio"
+                        type="radio"
+                        name="produto-periodo"
+                        [id]="'periodo-' + index"
+                        [value]="period"
+                        [checked]="deliveryPeriod() === period"
+                        (change)="selectPeriod(period)"
+                      />
+                      <label class="details__period" [for]="'periodo-' + index">{{ period }}</label>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              @if (deliveryDate() || deliveryPeriod()) {
+                <button type="button" class="details__clear" (click)="clearSchedule()">
+                  Limpar agendamento
+                </button>
+              }
+            </fieldset>
 
             @if (discountLabel(); as discount) {
               <div class="details__summary">
