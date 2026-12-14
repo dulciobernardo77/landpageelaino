@@ -3,6 +3,16 @@ import { QuantityDiscount, resolveQuantityDiscount } from '../core/quantity-disc
 import { Product } from '../models/product.model';
 import { SiteService } from './site.service';
 
+/** Choices made on the product page that travel with the order. */
+export interface OrderOptions {
+  /** Label of the selected product option (e.g. "Verde" for the bucket colour). */
+  readonly color?: string;
+  /** Preferred delivery day as yyyy-mm-dd. */
+  readonly deliveryDate?: string;
+  /** Preferred delivery period (e.g. "Manhã"). */
+  readonly deliveryPeriod?: string;
+}
+
 /**
  * Builds WhatsApp order links. The number comes from `SiteService`, so the
  * whole flow keeps a single configuration point.
@@ -62,7 +72,7 @@ export class WhatsappService {
   }
 
   /** Order summary exactly as it should arrive in the chat. */
-  buildOrderMessage(product: Product, quantity: number): string {
+  buildOrderMessage(product: Product, quantity: number, options: OrderOptions = {}): string {
     const amount = Math.max(1, Math.trunc(quantity));
     const subtotal = this.subtotal(product, amount);
     const tier = this.discount(product, amount);
@@ -74,8 +84,13 @@ export class WhatsappService {
       '*Detalhes da encomenda:*',
       '',
       `Produto: ${product.name}`,
-      `Quantidade: ${amount} ${amount === 1 ? 'unidade' : 'unidades'}`,
     ];
+
+    if (product.colorLabel && options.color) {
+      lines.push(`${product.colorLabel}: ${options.color}`);
+    }
+
+    lines.push(`Quantidade: ${amount} ${amount === 1 ? 'unidade' : 'unidades'}`);
 
     if (product.price) {
       lines.push(`Preço unitário: ${product.price}`);
@@ -90,14 +105,37 @@ export class WhatsappService {
       lines.push(`Total: ${this.formatPrice(subtotal - discount)}`);
     }
 
-    lines.push('', 'Gostaria de receber mais informações sobre a entrega.', '', 'Obrigado!');
+    if (options.deliveryDate || options.deliveryPeriod) {
+      lines.push('', '*Entrega agendada:*');
+
+      if (options.deliveryDate) {
+        lines.push(`Data preferida: ${this.formatDate(options.deliveryDate)}`);
+      }
+
+      if (options.deliveryPeriod) {
+        lines.push(`Período: ${options.deliveryPeriod}`);
+      }
+
+      lines.push('Aguardo confirmação da entrega.');
+    } else {
+      lines.push('', 'Gostaria de receber mais informações sobre a entrega.');
+    }
+
+    lines.push('', 'Obrigado!');
 
     return lines.join('\n');
   }
 
   /** wa.me link with the message pre-filled — the visitor still presses send. */
-  buildOrderLink(product: Product, quantity: number): string {
-    const message = this.buildOrderMessage(product, quantity);
+  buildOrderLink(product: Product, quantity: number, options: OrderOptions = {}): string {
+    const message = this.buildOrderMessage(product, quantity, options);
     return `https://wa.me/${this.site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  }
+
+  /** yyyy-mm-dd → dd/mm/yyyy without going through Date (no timezone drift). */
+  private formatDate(isoDate: string): string {
+    const [year, month, day] = isoDate.split('-');
+
+    return year && month && day ? `${day}/${month}/${year}` : isoDate;
   }
 }
