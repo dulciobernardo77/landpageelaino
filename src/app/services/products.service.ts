@@ -16,6 +16,22 @@ const PRODUCTS: readonly Product[] = [
       'Conjunto de balde com sistema de rotação e esfregona de cabeça giratória. O cesto do balde torce a esfregona por rotação, sem necessidade de a apertar com as mãos, o que torna a limpeza mais rápida e higiénica.',
     image: 'images/fregona-giratoria.webp',
     imageAlt: 'Fregona giratória com balde de rotação nas cores verde, azul e vermelho',
+    offerImages: {
+      single: {
+        src: 'images/fregona-giratoria-1.webp',
+        alt: 'Uma fregona giratória com balde verde',
+      },
+      pair: {
+        src: 'images/fregona-giratoria-2.webp',
+        alt: 'Duas fregonas giratórias com balde verde',
+      },
+    },
+    colorLabel: 'Cor do balde',
+    colors: [
+      { id: 'verde', label: 'Verde', swatch: '#82bf0a' },
+      { id: 'azul', label: 'Azul', swatch: '#2289cf' },
+      { id: 'vermelho', label: 'Vermelho', swatch: '#c9111a' },
+    ],
     features: [
       'Balde com cesto de rotação para torcer a esfregona',
       'Cabeça giratória que alcança cantos e debaixo dos móveis',
@@ -38,6 +54,16 @@ const PRODUCTS: readonly Product[] = [
     image: 'images/maquina-algodao-doce.webp',
     imageAlt:
       'Máquina de algodão doce rosa com tampa transparente, colher medidora e paus de madeira',
+    offerImages: {
+      single: {
+        src: 'images/maquina-algodao-doce.webp',
+        alt: 'Uma máquina de algodão doce rosa com tampa transparente, colher medidora e paus de madeira',
+      },
+      pair: {
+        src: 'images/maquina-algodao-doce-2.webp',
+        alt: 'Duas máquinas de algodão doce rosa com tampa transparente',
+      },
+    },
     features: [
       'Prepara algodão doce em poucos minutos',
       'Tampa transparente de proteção',
