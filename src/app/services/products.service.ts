@@ -40,8 +40,8 @@ const PRODUCTS: readonly Product[] = [
       'Fibra absorvente, fácil de lavar e reutilizável',
     ],
     benefits: ['Menos esforço', 'Sem molhar as mãos', 'Poupa tempo'],
-    price: '18.000 Kz',
-    priceAmount: 18000,
+    price: '18.500 Kz',
+    priceAmount: 18500,
     priceNote: 'Entrega grátis em toda Luanda. Pagamento na entrega.',
   },
   {
